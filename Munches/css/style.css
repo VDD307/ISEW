@@ -1,0 +1,235 @@
+/* Padding and borders count inside an element's width */
+* { box-sizing: border-box; }
+/* Page defaults: cream background, dark text, Arial */
+body { margin: 0; background: #fffaf2; color: #1e1b18; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+/* Remove the browser's default spacing, tighten heading lines */
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.14; }
+/* Photos and video fill the box they are in */
+img, video { display: block; width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, select, input { font-family: Arial, sans-serif; font-size: 15px; }
+/* Centres the page content and stops it getting too wide */
+.container { width: 90%; max-width: 1280px; margin: auto; }
+/* Makes a row wrap around its floated columns */
+.row:after { content: ""; clear: both; display: block; }
+/* Header: logo on the left, menu on the right */
+.site-header { background: #fffaf2; border-bottom: 1px solid #eaded0; padding: 23px 0; }
+.brand-logo { display: block; float: left; width: 194px; margin: 1px 0; }
+.main-nav { float: right; padding-top: 6px; }
+.main-nav ul { list-style: none; padding: 0; margin: 0; }
+.main-nav li { float: left; margin-left: 23px; }
+/* Menu links, with an orange underline on the current or hovered one */
+.main-nav a { display: inline-block; font-weight: bold; font-size: 14px; color: #665d56; padding: 5px 0 8px; border-bottom: 2px solid transparent; transition: .2s ease-in-out; }
+.main-nav a.current, .main-nav a:hover, .main-nav a:focus { color: #a93b19; border-bottom: 2px solid #b94317; }
+/* Pages that don't exist yet keep the normal mouse pointer */
+.main-nav a[aria-disabled="true"] { cursor: default; }
+/* Top banner: slogan on the left, video on the right */
+.hero { padding: 54px 0 58px; background: #f8ebda; }
+.hero-copy { float: left; width: 41%; padding: 28px 34px 12px 0; }
+/* The poster shows behind the video while it loads */
+.hero-media { float: right; width: 59%; background: #251b16 url("../images/promo-poster.jpg") center no-repeat; background-size: cover; border-radius: 15px; }
+.hero-media video { border-radius: 15px; }
+/* Small spaced-out label (not used on the page right now) */
+.eyebrow { color: #a53c19; font-size: 12px; font-weight: bold; letter-spacing: 2px; margin-bottom: 12px; }
+/* Big slogan, second line in orange */
+.hero h1 { font-size: 46px; font-weight: 900; letter-spacing: -3px; margin-bottom: 17px; }
+.hero h1 span { color: #b94317; }
+.hero-copy > p { max-width: 380px; color: #443b35; font-size: 18px; }
+.hero-copy > p.eyebrow { font-size: 12px; color: #a53c19; }
+/* Featured dishes: title on the left, filter buttons on the right */
+.featured { padding: 61px 0 45px; }
+.section-heading { margin-bottom: 18px; }
+.section-title { float: left; width: 46%; }
+.featured h2 span { color: #b94317; }
+h2 { font-size: 38px; letter-spacing: -1.5px; }
+.filters { float: right; }
+.filter-button { border: 1px solid #e3d6ca; background: #fffaf2; color: #403b36; padding: 9px 14px; margin: 0 0 5px 4px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: .2s ease-in-out; }
+/* "All" starts highlighted, home.js moves the highlight on click */
+#filter-all { background: #b94317; color: #fff; border-color: #b94317; }
+.filter-button:hover, .filter-button:focus { border-color: #b94317; }
+/* Offsets the card margins so the grid lines up with the heading */
+.dishes { margin-left: -10px; margin-right: -10px; }
+/* Dish cards, four per row, lifting a little on hover */
+.dish-card { position: relative; float: left; width: 23%; margin: 0 1% 22px; background: #fff; border: 1px solid #ebdfd3; border-radius: 9px; overflow: hidden; transition: .25s ease-in-out; }
+.dish-card:hover { transform: translate(0,-4px); border-color: #c87b58; }
+.dish-image { overflow: hidden; }
+.dish-card img { height: 222px; object-fit: cover; }
+/* Card text, with room left at the bottom for the Order label */
+.dish-body { position: relative; min-height: 272px; padding: 17px 17px 64px; }
+.dish-body > .category { color: #a53c19; font-size: 11px; font-weight: bold; letter-spacing: 1.2px; margin-bottom: 7px; }
+.dish-title { min-height: 72px; margin-bottom: 8px; }
+.dish-title h3 { float: left; width: 75%; font-size: 21px; }
+.price { float: right; font-size: 20px; color: #a53c19; font-weight: bold; }
+.dish-body > p { font-size: 14px; color: #645b54; }
+/* Invisible button stretched over the whole card */
+.dish-customize { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.dish-customize:focus { outline: 2px solid #b94317; outline-offset: -3px; }
+/* The orange "Order" label, darker on hover */
+.order-label { position: absolute; bottom: 17px; left: 17px; padding: 6px 12px; border: 1px solid #b94317; border-radius: 5px; background: #b94317; color: #fff; font-weight: bold; transition: .2s ease-in-out; }
+.dish-card:hover .order-label, .dish-customize:focus .order-label { background: #94300f; border-color: #94300f; }
+/* Gentle photo zoom on hover */
+.dish-image img, .check-label img { transition: transform .2s ease-in-out; }
+.dish-card:hover .dish-image img { transform: scale(1.035); }
+.check-label:hover img { transform: scale(1.09); }
+/* Order pop-up and the dark layer behind it */
+.meal-dialog { width: 92%; max-width: 980px; max-height: 90%; padding: 0; border: 1px solid #eaded0; border-radius: 12px; background: #fffaf2; color: #1e1b18; }
+.meal-dialog::backdrop { background: rgba(30, 27, 24, .65); }
+/* Pop-up title bar and close button */
+.dialog-heading { padding: 18px 22px; border-bottom: 1px solid #eaded0; }
+.dialog-heading h2 { font-size: 29px; padding: 4px 44px 4px 0; }
+.dialog-close { float: right; width: 36px; height: 36px; padding: 0; border: 1px solid #e6dacf; border-radius: 6px; background: white; font-size: 26px; color: #1e1b18; cursor: pointer; }
+.dialog-close:hover, .dialog-close:focus { border-color: #b94317; color: #b94317; }
+/* Pop-up columns: dish photo on the left, options on the right */
+.customize-photo { float: left; width: 39%; padding: 22px 0 22px 22px; }
+.customize-photo img { border-radius: 8px; }
+#meal-description { margin: 12px 0 0; color: #655c54; font-size: 14px; }
+/* Long option lists scroll inside the pop-up */
+.dialog-content { max-height: 62vh; overflow-y: auto; }
+.meal-dialog > .price-summary { margin: 0 15px 15px; }
+/* Quantity and portion - / + buttons */
+.quantity-row { padding: 8px 0 11px; }
+.quantity-row label { float: left; padding-top: 7px; }
+.quantity-control { float: right; }
+.quantity-control button, .portion-control button { width: 34px; height: 34px; padding: 0; border: 1px solid #b94317; border-radius: 5px; background: #fffaf2; color: #a53c19; font-size: 19px; cursor: pointer; }
+.quantity-control button:disabled, .portion-control button:disabled { opacity: .45; cursor: default; }
+#quantity-display { display: inline-block; min-width: 26px; text-align: center; font-weight: bold; }
+.customize-form { float: right; width: 61%; padding: 22px; }
+label, legend { font-weight: bold; font-size: 14px; }
+/* Dropdown menus */
+select { width: 100%; display: block; margin: 5px 0 13px; padding: 10px; border: 1px solid #d6c9be; border-radius: 4px; background: white; color: #28221e; }
+select:focus { border-color: #b94317; }
+/* Two half-width columns (not used on the page right now) */
+.half { float: left; width: 49%; }
+.half + .half { float: right; }
+fieldset { border: 0; border-top: 1px solid #e6dacf; padding: 6px 0 8px; margin: 3px 0 8px; }
+legend { padding-right: 8px; }
+/* Each topping is a bordered row with a small photo and a checkbox */
+.check-label { display: inline-block; width: 100%; min-height: 46px; margin: 0 0 5px; padding: 4px 9px; line-height: 36px; border: 1px solid #eaded0; border-radius: 6px; background: #fff; font-weight: normal; cursor: pointer; }
+.check-label img { float: left; width: 48px; height: 36px; margin-right: 9px; object-fit: contain; background: #fff; }
+.check-label input { accent-color: #b94317; }
+.portion-row { padding: 8px 0 15px; }
+#portion-label { display: block; margin-bottom: 6px; font-size: 14px; }
+.portion-control { display: inline-block; }
+#portion-display { display: inline-block; min-width: 156px; padding: 0 4px; text-align: center; font-size: 13px; }
+.check-label .topping-name { color: inherit; font-weight: normal; }
+.topping-level select { display: inline-block; float: right; width: auto; max-width: 48%; margin: 2px 0 2px 5px; padding: 6px; font-size: 13px; }
+/* Sauces sit two per row */
+.sauce-option { width: 48%; margin-right: 1%; line-height: 1.25; }
+.sauce-option input { margin: 10px 1px 0 4px; }
+.sauce-option { padding-top: 7px; }
+.check-label input { float: right; margin: 12px 2px 0 10px; }
+.check-label:hover { border-color: #b94317; }
+/* Hidden until home.js needs them */
+#bbq-onion-choice, #portion-choice[hidden] { display: none; }
+.check-label span { color: #a53c19; font-weight: bold; }
+/* Total price box at the bottom of the pop-up */
+.price-summary { padding: 15px 18px; border: 1px solid #ead3c0; border-radius: 6px; background: #fff4e7; }
+.price-summary span { float: left; padding-top: 5px; font-weight: bold; color: #463a31; }
+#meal-total { float: right; color: #a53c19; font-size: 28px; line-height: 1.15; }
+#meal-summary { color: #655c54; font-size: 13px; margin-top: 6px; }
+/* About section: photo on the left fading into the text panel */
+.about-section { padding: 10px 0 56px; }
+.about-panel { position: relative; background-color: #352820; border: 1px solid #49372a; border-radius: 12px; overflow: hidden; transition: transform .22s ease-out, border-color .22s ease-out; }
+.about-panel:hover { transform: translateY(-4px); border-color: #b94317; }
+.about-photo { position: absolute; top: 0; bottom: 0; left: 0; width: 55%; overflow: hidden; background-color: #352820; }
+/* Slow zoom on the About photo */
+.about-photo-image { width: 100%; height: 100%; background-image: url("../images/about-table-cola.jpg"); background-size: cover; background-position: left center; animation: about-photo-drift 18s ease-in-out infinite alternate; }
+.about-photo::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-image: linear-gradient(90deg, transparent 49%, rgba(53, 40, 32, .73) 76%, #352820 90%, #352820 100%); }
+@keyframes about-photo-drift {
+    from { transform: scale(1); }
+    to { transform: scale(1.065) translate(-1%, 1%); }
+}
+/* Turn the movement off for people who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+    .about-photo-image { animation: none; }
+    .about-panel { transition: none; }
+    .about-panel:hover { transform: none; }
+}
+/* About text and opening details */
+.about-copy { position: relative; float: right; width: 57%; min-height: 440px; padding: 48px 46px; color: #fffaf2; }
+.about-copy h2 { margin-bottom: 14px; color: #fffaf2; }
+.about-copy p { max-width: 560px; }
+.about-details { margin: 15px 0 0; }
+.about-details div { display: block; margin: 8px 0 0; }
+.about-details dt { display: inline-block; min-width: 115px; margin-right: 8px; color: #ffc291; font-size: 13px; font-weight: bold; }
+.about-details dd { display: inline-block; margin: 0; }
+.about-copy p + p { margin-top: 10px; }
+/* Dark footer in four columns */
+.site-footer { background: #211b18; color: #fffaf2; padding: 32px 0; }
+.footer-brand { float: left; width: 25%; }
+.footer-brand a { display: inline-block; }
+.footer-brand img { width: 51px; margin-bottom: 8px; border-radius: 6px; }
+.footer-detail { float: left; width: 25%; padding: 5px 15px 5px 0; }
+.footer-detail h3 { font-size: 16px; margin-bottom: 7px; }
+.footer-detail p, .footer-brand p { color: #dfcfc0; font-size: 13px; margin-bottom: 4px; }
+.footer-note { border-left: 1px solid #6f5d51; padding-left: 16px; }
+/* Very wide screens: titles fit on one line, so cards can be shorter */
+@media only screen and (min-width: 1400px) {
+    .dish-title { min-height: 48px; }
+    .dish-body { min-height: 244px; }
+}
+/* Smaller laptops: two cards per row */
+@media only screen and (max-width: 1200px) {
+    .dish-card { width: 48%; }
+    .dish-card img { height: 190px; }
+    .dish-title { min-height: 62px; }
+    .dish-title h3 { font-size: 18px; }
+    .dish-body { min-height: 244px; }
+}
+/* Tablets: menu moves under the logo, filters under the title */
+@media only screen and (max-width: 1100px) {
+    .brand-logo { float: none; width: 180px; }
+    .main-nav { float: none; padding-top: 14px; }
+    .main-nav li { margin: 0 20px 0 0; }
+    .hero h1 { font-size: 33px; }
+    .hero-copy { padding: 7px 22px 0 0; }
+    .section-title { width: 100%; float: none; }
+    .filters { float: none; padding-top: 18px; }
+    .filter-button { margin: 0 4px 5px 0; }
+}
+/* Large phones: banner, pop-up and About stack into one column */
+@media only screen and (max-width: 760px) {
+    .container { width: 91%; }
+    .site-header { padding: 17px 0; }
+    .main-nav li { margin: 0 14px 0 0; }
+    .main-nav a { font-size: 13px; }
+    .hero { padding: 30px 0 34px; }
+    .hero-copy, .hero-media { float: none; width: 100%; }
+    .hero-copy { padding: 0 0 24px; }
+    .hero h1 { font-size: 49px; letter-spacing: -2px; }
+    .hero-copy > p { font-size: 16px; }
+    .featured { padding: 39px 0 24px; }
+    h2 { font-size: 32px; }
+    .dish-card img { height: 175px; }
+    .dish-body { min-height: 266px; padding: 13px 13px 61px; }
+    .order-label { bottom: 13px; left: 13px; }
+    .customize-photo, .customize-form { float: none; width: 100%; }
+    .dialog-heading { padding: 12px 15px; }
+    .dialog-heading h2 { font-size: 23px; }
+    .customize-photo { padding: 15px 15px 0; }
+    .customize-photo img { height: 175px; object-fit: cover; }
+    .customize-form { padding: 15px; }
+    .about-section { padding-bottom: 40px; }
+    .about-photo { position: relative; width: 100%; height: 250px; }
+    .about-photo::after { background-image: linear-gradient(180deg, transparent 54%, #352820 91%, #352820 100%); }
+    .about-copy { float: none; width: 100%; min-height: 0; padding: 24px; }
+    .footer-brand, .footer-detail { width: 50%; min-height: 105px; }
+    .footer-note { border: 0; padding-left: 0; }
+}
+/* Small phones: smaller slogan, one sauce and footer column per row */
+@media only screen and (max-width: 460px) {
+    .hero h1 { font-size: 35px; }
+    .sauce-option { width: 100%; }
+    .half { width: 100%; float: none; }
+    .half + .half { float: none; }
+    .footer-brand, .footer-detail { float: none; width: 100%; min-height: 0; margin-bottom: 15px; }
+}
+
+/* Phones: one dish card per row */
+@media only screen and (max-width: 520px) {
+    .dish-card { width: 98%; }
+    .dish-card img { height: 245px; }
+    .dish-title { min-height: 42px; }
+    .dish-body { min-height: 214px; }
+}

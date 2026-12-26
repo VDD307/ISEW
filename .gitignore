@@ -1,0 +1,32 @@
+# Track only the two website folders. READMEs stay local for now.
+/*
+!/.gitignore
+!/Munches/
+!/Students_Profiles/
+/Munches/**
+/Students_Profiles/**
+!/Munches/**/
+!/Students_Profiles/**/
+!/Munches/**/*.html
+!/Munches/**/*.css
+!/Munches/**/*.js
+!/Munches/**/*.php
+!/Munches/**/*.sql
+!/Students_Profiles/**/*.html
+!/Students_Profiles/**/*.css
+!/Students_Profiles/**/*.js
+!/Students_Profiles/**/*.php
+!/Students_Profiles/**/*.sql
+
+!/Munches/**/*.jpg
+!/Munches/**/*.png
+!/Munches/**/*.webp
+!/Munches/**/*.mp4
+!/Students_Profiles/**/*.jpg
+!/Students_Profiles/**/*.png
+!/Students_Profiles/**/*.webp
+!/Students_Profiles/**/*.mp4
+
+# Keep local PHP configuration private.
+config.php
+config.local.php

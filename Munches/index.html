@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Munches. | Home</title>
+    <link rel="icon" href="images/munches-icon.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/home.js"></script>
+</head>
+<body>
+    <!-- Logo and main menu -->
+    <header class="site-header">
+        <div class="container row">
+            <a class="brand-logo" href="index.html" aria-label="Munches home"><img src="images/munches-logo.png" alt="Munches."></a>
+            <nav class="main-nav" aria-label="Planned website navigation">
+                <!-- Part B placeholders stay on this page when clicked. -->
+                <ul>
+                    <li><a class="current" href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="#" onclick="return false;" aria-disabled="true" tabindex="-1">Menu</a></li>
+                    <li><a href="#" onclick="return false;" aria-disabled="true" tabindex="-1">Order</a></li>
+                    <li><a href="#" onclick="return false;" aria-disabled="true" tabindex="-1">My Orders</a></li>
+                    <li><a href="#" onclick="return false;" aria-disabled="true" tabindex="-1">My Account</a></li>
+                    <li><a href="#" onclick="return false;" aria-disabled="true" tabindex="-1">Reservations</a></li>
+                    <li><a href="#" onclick="return false;" aria-disabled="true" tabindex="-1">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Top banner: slogan and food commercial -->
+        <section class="hero">
+            <div class="container row hero-row">
+                <div class="hero-copy">
+                    <h1>Bring&nbsp;the&nbsp;bunch.<br> <span>Let&rsquo;s munch.</span></h1>
+                    <p>Juicy burgers. Crispy chicken. Golden sides.</p>
+                </div>
+                <div class="hero-media">
+                    <video autoplay muted loop playsinline controls poster="images/promo-poster.jpg" aria-label="Munches food commercial">
+                        <source src="media/munches-promo.mp4" type="video/mp4">
+                        Your browser does not support video playback.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured dishes and category filters -->
+        <section class="featured container" id="featured">
+            <div class="section-heading row">
+                <div class="section-title">
+                    <h2>Featured <span>Munches</span></h2>
+                </div>
+                <form class="filters" aria-label="Filter featured dishes">
+                    <button class="filter-button" id="filter-all" type="button" onclick="filterDishes('all')">All</button>
+                    <button class="filter-button" id="filter-burgers" type="button" onclick="filterDishes('burgers')">Burgers</button>
+                    <button class="filter-button" id="filter-chicken" type="button" onclick="filterDishes('chicken')">Chicken &amp; wraps</button>
+                    <button class="filter-button" id="filter-sides" type="button" onclick="filterDishes('sides')">Wings &amp; sides</button>
+                </form>
+            </div>
+            <!-- Each card is one big button that opens the pop-up below -->
+            <div class="row dishes">
+                <article class="dish-card" id="dish-bbq">
+                    <div class="dish-image">
+                        <img src="images/smoky-bbq.jpg" alt="Smoky BBQ Burger with crispy onions, melted cheddar and BBQ sauce">
+                    </div>
+                    <div class="dish-body"><p class="category">BURGERS</p><div class="row dish-title"><h3>Smoky BBQ Burger</h3><p class="price">₪52</p></div><p>A 120g smash patty with melted cheddar, a pile of crispy onions and smoky BBQ sauce.</p>
+                    </div>
+                    <button class="dish-customize" type="button" onclick="openMealBuilder('bbq')" aria-label="Order Smoky BBQ Burger" aria-haspopup="dialog"><span class="order-label">Order</span></button>
+                </article>
+                <article class="dish-card" id="dish-mushroom-swiss">
+                    <div class="dish-image">
+                        <img src="images/mushroom-swiss-smash.jpg" alt="Smash burger with melted Swiss cheese and sautéed mushrooms">
+                    </div>
+                    <div class="dish-body"><p class="category">BURGERS</p><div class="row dish-title"><h3>Mushroom Swiss Smash</h3><p class="price">₪54</p></div><p>A 120g smash patty with melted Swiss, sautéed mushrooms and garlic aioli on a toasted bun.</p>
+                    </div>
+                    <button class="dish-customize" type="button" onclick="openMealBuilder('mushroom-swiss')" aria-label="Order Mushroom Swiss Smash" aria-haspopup="dialog"><span class="order-label">Order</span></button>
+                </article>
+                <article class="dish-card" id="dish-chicken">
+                    <div class="dish-image">
+                        <img src="images/crispy-chicken.jpg" alt="Crispy chicken sandwich with lettuce and pickles">
+                    </div>
+                    <div class="dish-body"><p class="category">CHICKEN</p><div class="row dish-title"><h3>Hot Honey Crispy Chicken</h3><p class="price">₪42</p></div><p>Crunchy fried chicken glazed with sweet heat, layered with crisp lettuce and tangy pickles.</p>
+                    </div>
+                    <button class="dish-customize" type="button" onclick="openMealBuilder('chicken')" aria-label="Order Hot Honey Crispy Chicken" aria-haspopup="dialog"><span class="order-label">Order</span></button>
+                </article>
+                <article class="dish-card" id="dish-chipotle-wrap">
+                    <div class="dish-image">
+                        <img src="images/smoky-chipotle-wrap.jpg" alt="Toasted wrap filled with char-grilled chicken, lettuce, tomato and chipotle sauce">
+                    </div>
+                    <div class="dish-body"><p class="category">WRAPS</p><div class="row dish-title"><h3>Smoky Chipotle Chicken Wrap</h3><p class="price">₪39</p></div><p>Char-grilled chicken coated in smoky chipotle sauce, with crisp lettuce and fresh tomato in a toasted tortilla.</p>
+                    </div>
+                    <button class="dish-customize" type="button" onclick="openMealBuilder('chipotle-wrap')" aria-label="Order Smoky Chipotle Chicken Wrap" aria-haspopup="dialog"><span class="order-label">Order</span></button>
+                </article>
+                <article class="dish-card" id="dish-steak-wrap">
+                    <div class="dish-image">
+                        <img src="images/steak-pepper-wrap.jpg" alt="Toasted wrap filled with seared steak, peppers and onions">
+                    </div>
+                    <div class="dish-body"><p class="category">WRAPS</p><div class="row dish-title"><h3>Steak &amp; Pepper Wrap</h3><p class="price">₪49</p></div><p>Seared steak strips, sautéed peppers and onions, and garlic aioli rolled in a toasted tortilla.</p>
+                    </div>
+                    <button class="dish-customize" type="button" onclick="openMealBuilder('steak-wrap')" aria-label="Order Steak &amp; Pepper Wrap" aria-haspopup="dialog"><span class="order-label">Order</span></button>
+                </article>
+                <article class="dish-card" id="dish-wings">
+                    <div class="dish-image">
+                        <img src="images/chicken-wings.jpg" alt="Golden chicken wings tossed in sauce">
+                    </div>
+                    <div class="dish-body"><p class="category">WINGS</p><div class="row dish-title"><h3>Garlic-Parmesan Wings (6 pieces)</h3><p class="price">₪35</p></div><p>Six crispy wings tossed in garlic and dusted with savory Parmesan.</p>
+                    </div>
+                    <button class="dish-customize" type="button" onclick="openMealBuilder('wings')" aria-label="Order Garlic-Parmesan Wings (6 pieces)" aria-haspopup="dialog"><span class="order-label">Order</span></button>
+                </article>
+                <article class="dish-card" id="dish-fries">
+                    <div class="dish-image">
+                        <img src="images/loaded-fries.jpg" alt="Golden fries with melted cheese and toppings">
+                    </div>
+                    <div class="dish-body"><p class="category">SIDES</p><div class="row dish-title"><h3>Loaded Fries</h3><p class="price">₪24</p></div><p>Golden fries piled with melted cheese, house toppings and a drizzle of signature sauce.</p>
+                    </div>
+                    <button class="dish-customize" type="button" onclick="openMealBuilder('fries')" aria-label="Order Loaded Fries" aria-haspopup="dialog"><span class="order-label">Order</span></button>
+                </article>
+                <article class="dish-card" id="dish-onion-rings">
+                    <div class="dish-image">
+                        <img src="images/chipotle-onion-rings.jpg" alt="Golden onion rings with a cup of chipotle dip">
+                    </div>
+                    <div class="dish-body"><p class="category">SIDES</p><div class="row dish-title"><h3>Crispy Onion Rings</h3><p class="price">₪22</p></div><p>Thick-cut onion rings in a crisp golden coating, served with a smoky chipotle dip.</p>
+                    </div>
+                    <button class="dish-customize" type="button" onclick="openMealBuilder('onion-rings')" aria-label="Order Crispy Onion Rings" aria-haspopup="dialog"><span class="order-label">Order</span></button>
+                </article>
+            </div>
+        </section>
+
+        <!-- One order pop-up for every dish; home.js fills it in -->
+        <dialog id="customize" class="meal-dialog" aria-labelledby="meal-builder">
+            <div class="dialog-heading row">
+                <button class="dialog-close" type="button" onclick="closeMealBuilder()" aria-label="Close meal builder" autofocus>&times;</button>
+                <h2 id="meal-builder">Customize your meal</h2>
+            </div>
+            <div class="row dialog-content">
+                <div class="customize-photo">
+                    <img id="meal-photo" src="images/smoky-bbq.jpg" alt="">
+                    <p id="meal-description"></p>
+                </div>
+                <div class="customize-form">
+                    <form id="meal-form" onsubmit="return false;">
+                        <!-- Hidden fields remember the current choices for home.js -->
+                        <input type="hidden" id="dish-choice" value="smash">
+
+                        <div class="quantity-row row">
+                            <label id="quantity-label">Quantity</label>
+                            <div class="quantity-control" role="group" aria-labelledby="quantity-label">
+                                <button id="quantity-minus" type="button" onclick="changeQuantity(-1)" aria-label="Decrease quantity" disabled>&minus;</button>
+                                <span id="quantity-display">1</span>
+                                <button id="quantity-plus" type="button" onclick="changeQuantity(1)" aria-label="Increase quantity">+</button>
+                            </div>
+                            <input type="hidden" id="quantity-choice" value="1">
+                        </div>
+
+                        <div class="portion-row row">
+                            <strong id="portion-label">Beef patties</strong>
+                            <div class="portion-control" role="group" aria-labelledby="portion-label">
+                                <button id="portion-minus" type="button" onclick="changePortion(-1)" aria-label="Decrease portion" disabled>&minus;</button>
+                                <span id="portion-display" aria-live="polite">Single · 120g — included</span>
+                                <button id="portion-plus" type="button" onclick="changePortion(1)" aria-label="Increase portion">+</button>
+                            </div>
+                        </div>
+                        <select id="portion-choice" hidden>
+                            <option value="single">Single · 120g — included</option>
+                            <option value="double">Double · 240g — +₪15</option>
+                            <option value="triple">Triple · 360g — +₪30</option>
+                        </select>
+
+                        <fieldset id="sauce-options">
+                            <legend>Sauces</legend>
+                            <label class="check-label sauce-option" id="sauce-option-house"><img src="images/toppings/sauce-house.webp" alt=""><input type="checkbox" id="sauce-house" onchange="changeSauces('house')" checked> House sauce</label>
+                            <label class="check-label sauce-option" id="sauce-option-bbq"><img src="images/toppings/sauce-bbq.webp" alt=""><input type="checkbox" id="sauce-bbq" onchange="changeSauces('bbq')"> BBQ sauce</label>
+                            <label class="check-label sauce-option" id="sauce-option-garlic"><img src="images/toppings/sauce-garlic.webp" alt=""><input type="checkbox" id="sauce-garlic" onchange="changeSauces('garlic')"> Garlic sauce</label>
+                            <label class="check-label sauce-option" id="sauce-option-spicy"><img src="images/toppings/sauce-spicy.webp" alt=""><input type="checkbox" id="sauce-spicy" onchange="changeSauces('spicy')"> Spicy sauce</label>
+                            <label class="check-label sauce-option" id="sauce-option-hot-honey"><img src="images/toppings/sauce-hot-honey.webp" alt=""><input type="checkbox" id="sauce-hot-honey" onchange="changeSauces('hot-honey')"> Hot honey</label>
+                            <label class="check-label sauce-option" id="sauce-option-garlic-parmesan"><img src="images/toppings/sauce-garlic-parmesan.webp" alt=""><input type="checkbox" id="sauce-garlic-parmesan" onchange="changeSauces('garlic-parmesan')"> Garlic-Parmesan</label>
+                            <label class="check-label sauce-option" id="sauce-option-chipotle"><img src="images/toppings/sauce-chipotle.webp" alt=""><input type="checkbox" id="sauce-chipotle" onchange="changeSauces('chipotle')"> Chipotle</label>
+                            <label class="check-label sauce-option" id="sauce-option-none"><img src="images/toppings/sauce-none.webp" alt=""><input type="checkbox" id="sauce-none" onchange="changeSauces('none')"> No sauce</label>
+                        </fieldset>
+
+                        <fieldset id="extra-options">
+                            <legend>Toppings &amp; extras</legend>
+                            <label id="cheese-choice" class="check-label"><img src="images/toppings/cheddar.webp" alt=""><input id="extra-cheese" type="checkbox" onchange="updatePrice()"> Extra cheese <span>+₪5</span></label>
+                            <label id="onion-choice" class="check-label"><img src="images/toppings/crispy-onions.webp" alt=""><input id="extra-onions" type="checkbox" onchange="updatePrice()"> Extra crispy onions <span>+₪6</span></label>
+                            <label id="bbq-onion-choice" class="check-label topping-level"><img src="images/toppings/crispy-onions.webp" alt=""> <span class="topping-name">Crispy onions</span><select id="bbq-onion-level" aria-label="Crispy onions" onchange="updatePrice()"><option value="regular">Included</option><option value="none">Leave out</option><option value="extra">Extra (+₪6)</option></select></label>
+                            <label id="raw-onion-choice" class="check-label"><img src="images/toppings/raw-onions.webp" alt=""><input id="extra-raw-onion" type="checkbox" onchange="updatePrice()"> Raw onion</label>
+                            <label id="jalapeno-choice" class="check-label"><img src="images/toppings/jalapenos.webp" alt=""><input id="extra-jalapeno" type="checkbox" onchange="updatePrice()"> Jalapeños</label>
+                        </fieldset>
+                        <fieldset id="remove-options">
+                            <legend>Included ingredients</legend>
+                            <label id="mushrooms-choice" class="check-label"><img src="images/toppings/mushrooms.webp" alt=""><input id="keep-mushrooms" type="checkbox" onchange="updatePrice()" checked> Sautéed mushrooms</label>
+                            <label id="swiss-choice" class="check-label"><img src="images/toppings/swiss.webp" alt=""><input id="keep-swiss" type="checkbox" onchange="updatePrice()" checked> Swiss cheese</label>
+                            <label id="peppers-choice" class="check-label"><img src="images/toppings/bell-peppers.webp" alt=""><input id="keep-peppers" type="checkbox" onchange="updatePrice()" checked> Bell peppers</label>
+                            <label id="sauteed-onions-choice" class="check-label"><img src="images/toppings/sauteed-onions.webp" alt=""><input id="keep-sauteed-onions" type="checkbox" onchange="updatePrice()" checked> Sautéed onions</label>
+                            <label id="tomato-choice" class="check-label"><img src="images/toppings/tomato.webp" alt=""><input id="keep-tomato" type="checkbox" onchange="updatePrice()" checked> Tomato</label>
+                            <label id="lettuce-choice" class="check-label"><img src="images/toppings/lettuce.webp" alt=""><input id="keep-lettuce" type="checkbox" onchange="updatePrice()" checked> Lettuce</label>
+                            <label id="pickle-choice" class="check-label"><img src="images/toppings/pickles.webp" alt=""><input id="keep-pickles" type="checkbox" onchange="updatePrice()" checked> Pickles</label>
+                        </fieldset>
+
+                    </form>
+                </div>
+            </div>
+            <!-- Live total, updated by updatePrice() -->
+            <div class="price-summary" aria-live="polite">
+                <div class="row"><span>Total</span><strong id="meal-total">₪45</strong></div>
+                <p id="meal-summary">Classic Smash · Single (120g) · House sauce · 1 item</p>
+            </div>
+        </dialog>
+
+        <!-- About the restaurant -->
+        <section class="about-section container" id="about" aria-labelledby="about-heading">
+            <div class="about-panel row">
+                <div class="about-photo" aria-hidden="true"><div class="about-photo-image"></div></div>
+                <div class="about-copy">
+                    <h2 id="about-heading">About Munches</h2>
+                    <p>At Munches, the fries go in the middle. We&rsquo;re a casual burger bar with warm lighting and room to settle in, whether you&rsquo;re out with friends or bringing the family.</p>
+                    <p>Our smash burgers come off the griddle with crisp edges, our fried chicken gets a brush of hot honey, and the wraps are toasted until golden.</p>
+                    <p>Dine in, swing by for pickup, or get it delivered.</p>
+                    <dl class="about-details">
+                        <div><dt>Location</dt><dd>Downtown Haifa, Israel</dd></div>
+                        <div><dt>Opening hours</dt><dd>Daily · 12:00–22:00</dd></div>
+                        <div><dt>Email</dt><dd>munches.haifa@gmail.com</dd></div>
+                        <div><dt>Phone</dt><dd>04-000-2746</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Opening hours and contact -->
+    <footer class="site-footer">
+        <div class="container row footer-row">
+            <div class="footer-brand"><a href="index.html" aria-label="Munches home"><img src="images/munches-icon.png" alt="Munches icon"></a><p>Bring the bunch. Let&rsquo;s munch.</p></div>
+            <div class="footer-detail"><h3>Opening hours</h3><p>Daily · 12:00–22:00</p></div>
+            <div class="footer-detail"><h3>Contact</h3><p>04-000-2746</p><p>munches.haifa@gmail.com</p></div>
+            <div class="footer-detail footer-note"><p>Fictional restaurant · Student project</p></div>
+        </div>
+    </footer>
+</body>
+</html>

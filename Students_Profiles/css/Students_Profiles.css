@@ -1,0 +1,95 @@
+/* Basic reset, shared by both profile pages */
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f6ef; color: #252a24; font-family: Arial, sans-serif; line-height: 1.6; }
+h1, h2, p, figure { margin: 0; }
+img { display: block; width: 100%; }
+/* Centred content column */
+.wrap { width: 88%; max-width: 980px; margin: auto; }
+/* Makes a row wrap around its floated columns */
+.row::after { content: ""; display: block; clear: both; }
+
+/* Name and job title banner */
+.profile-header { padding: 37px 0 32px; border-bottom: 1px solid #c9d3c7; background: #e6ece2; }
+h1 { font: normal 68px/.99 Georgia, serif; letter-spacing: -3px; color: #263f32; }
+.role { margin-top: 10px; color: #365746; font-size: 19px; font-weight: bold; }
+
+.profile { padding: 36px 0 44px; }
+/* Entrance animation timing: heading first, then photo, then text */
+#profile-heading, #profile-portrait, #profile-copy { animation-duration: .62s; animation-timing-function: ease-out; animation-fill-mode: backwards; }
+#profile-portrait { animation-delay: .12s; }
+#profile-copy { animation-delay: .23s; }
+/* Framed photo on the left, text on the right */
+.portrait { float: left; width: 34%; border: 1px solid #d7dacf; padding: 7px; background: #fffdf8; border-radius: 13px; overflow: hidden; }
+.portrait img { height: 380px; object-fit: cover; border-radius: 8px; transition: transform .25s ease-out; }
+/* Keep the top of this photo, crop from the bottom */
+.portrait img[src="nour-damouny.jpg"] { object-position: center top; }
+.portrait:hover img { transform: scale(1.025); }
+.profile-copy { float: right; width: 61%; font-size: 20px; }
+h2 { margin-bottom: 7px; font-size: 22px; }
+/* About me box, lifts slightly on hover */
+.bio { padding: 20px 24px; background: #edf1e8; border-left: 3px solid #7c9584; border-radius: 6px; transition: transform .22s ease-out, background-color .22s ease-out; }
+.bio:hover { transform: translateY(-3px); background: #e6eee2; }
+.bio h2 { margin-bottom: 10px; color: #263f32; font: normal 28px/1.15 Georgia, serif; }
+.bio p + p { margin-top: 14px; }
+/* Contact links */
+.contact { border-top: 1px solid #cfd4c8; margin-top: 26px; padding-top: 16px; }
+.contact a { display: inline-block; margin-right: 16px; color: #365746; text-decoration: underline; }
+.contact a:hover, .contact a:focus { color: #1e3f30; }
+
+/* Munches project block and footer */
+.course-project { clear: both; padding-top: 26px; }
+.course-project h2 { padding-top: 16px; border-top: 1px solid #cfd4c8; margin-bottom: 3px; font-size: 17px; }
+.project-name { font: normal 31px/1.2 Georgia, serif; margin-bottom: 5px; }
+.course-project a, .site-footer a { color: #315442; }
+.course-project a:hover, .course-project a:focus, .site-footer a:hover, .site-footer a:focus { color: #1e3f30; }
+.site-footer { color: #39493e; background: #e6ece2; border-top: 1px solid #c9d3c7; padding: 15px 0; font-size: 14px; }
+.footer-credit { float: left; }
+.footer-sites { float: right; }
+.footer-sites a { display: inline-block; margin-left: 16px; }
+
+/* Fade in while sliding up */
+@keyframes profile-entrance {
+    from { opacity: 0; transform: translateY(11px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Photo fades in with a small pop */
+@keyframes portrait-entrance {
+    from { opacity: 0; transform: scale(.965); }
+    70% { opacity: 1; transform: scale(1.012); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* No movement for people who ask their device for less motion */
+@media (prefers-reduced-motion: reduce) {
+    #profile-heading, #profile-portrait, #profile-copy { animation-duration: 0s; animation-delay: 0s; }
+    .portrait img { transition: none; }
+    .portrait:hover img { transform: none; }
+    .bio { transition: none; }
+    .bio:hover { transform: none; }
+}
+
+/* Tablets: shorter photo and smaller headings */
+@media only screen and (max-width: 890px) {
+    .portrait img { height: 290px; }
+    h1 { font-size: 56px; }
+    .role { font-size: 18px; }
+}
+
+/* Phones: everything stacks into one column */
+@media only screen and (max-width: 620px) {
+    .wrap { width: 90%; }
+    .profile-header { padding: 25px 0 21px; }
+    h1 { font-size: 43px; letter-spacing: -2px; }
+    .role { margin-top: 8px; font-size: 16px; }
+    .profile { padding: 23px 0 28px; }
+    .profile-copy, .portrait { float: none; width: 100%; }
+    .portrait { max-width: 224px; margin-bottom: 20px; }
+    .portrait img { height: 250px; }
+    .bio { padding: 16px 17px; }
+    .contact { margin-top: 18px; padding-top: 12px; }
+    .course-project { padding-top: 22px; }
+    .footer-credit, .footer-sites { float: none; }
+    .footer-sites { margin-top: 5px; }
+    .footer-sites a { margin: 0 12px 0 0; }
+}
