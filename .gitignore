@@ -1,7 +1,8 @@
-# Track only the two website folders. READMEs stay local for now.
+# Track only the home page, the README and the two website folders.
 /*
 !/.gitignore
 !/index.html
+!/README.md
 !/Munches/
 !/Students_Profiles/
 /Munches/**
