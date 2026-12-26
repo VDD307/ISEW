@@ -164,6 +164,9 @@ legend { padding-right: 8px; }
 .footer-detail h3 { font-size: 16px; margin-bottom: 7px; }
 .footer-detail p, .footer-brand p { color: #dfcfc0; font-size: 13px; margin-bottom: 4px; }
 .footer-note { border-left: 1px solid #6f5d51; padding-left: 16px; }
+/* The two names link to the student pages, coloured so they read as links */
+.footer-note a { color: #ffc291; font-weight: bold; text-decoration: underline; }
+.footer-note a:hover, .footer-note a:focus { color: #fffaf2; }
 /* Very wide screens: titles fit on one line, so cards can be shorter */
 @media only screen and (min-width: 1400px) {
     .dish-title { min-height: 48px; }
