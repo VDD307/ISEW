@@ -169,6 +169,10 @@ legend { padding-right: 8px; }
     .dish-title { min-height: 48px; }
     .dish-body { min-height: 244px; }
 }
+/* Computer screens: a thin line sets apart the customer's own links, Bag and My Account */
+@media only screen and (min-width: 1101px) {
+    .main-nav li.nav-own { padding-left: 23px; border-left: 1px solid #d6c9be; }
+}
 /* Smaller laptops: two cards per row */
 @media only screen and (max-width: 1200px) {
     .dish-card { width: 48%; }
@@ -219,6 +223,19 @@ legend { padding-right: 8px; }
 }
 /* Small phones: smaller slogan, one sauce and footer column per row */
 @media only screen and (max-width: 460px) {
+    /* Menu in two tidy rows of three */
+    .main-nav li { width: 33.33%; margin: 0; text-align: center; }
+    .main-nav a { font-size: 12px; }
+    /* Shorter pop-up header, photo and total, so more options are visible */
+    .dialog-heading { padding: 9px 12px; }
+    .dialog-heading h2 { font-size: 18px; }
+    .customize-photo { padding: 10px 12px 0; }
+    .customize-photo img { height: 105px; }
+    #meal-description { display: none; }
+    .customize-form { padding: 8px 12px; }
+    .dialog-content { max-height: 56vh; }
+    .meal-dialog > .price-summary { margin: 0 8px 8px; padding: 8px 12px; }
+    #meal-total { font-size: 23px; }
     .hero h1 { font-size: 35px; }
     .sauce-option { width: 100%; }
     .half { width: 100%; float: none; }

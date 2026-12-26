@@ -72,6 +72,7 @@ function setDefaultSauce(sauceId) {
     }
 }
 
+// Runs when a sauce is ticked; "No sauce" unticks all the others
 function changeSauces(sauceId) {
     if (sauceId == "none") {
         setDefaultSauce("");
@@ -116,10 +117,12 @@ function showPortionChoice() {
 }
 
 // The price preview uses fixed menu values. It never submits an order.
+// Burgers share the same patty and topping options
 function isBurger(dish) {
     return dish == "smash" || dish == "bbq" || dish == "mushroom-swiss";
 }
 
+// Set up the pop-up's options for the chosen dish
 function changeDish() {
     var dish = document.getElementById("dish-choice").value;
     var portion = document.getElementById("portion-choice");
@@ -226,7 +229,7 @@ function changeDish() {
     updatePrice();
 }
 
-// The preview allows 1 to 4 (the real order page will allow 10)
+// The preview allows 1 to 4 (the Bag page will allow 10)
 function changeQuantity(amount) {
     var quantityChoice = document.getElementById("quantity-choice");
     var quantity = parseInt(quantityChoice.value) + amount;

@@ -22,7 +22,7 @@ h1 { font: normal 68px/.99 Georgia, serif; letter-spacing: -3px; color: #263f32;
 .portrait { float: left; width: 34%; border: 1px solid #d7dacf; padding: 7px; background: #fffdf8; border-radius: 13px; overflow: hidden; }
 .portrait img { height: 380px; object-fit: cover; border-radius: 8px; transition: transform .25s ease-out; }
 /* Keep the top of this photo, crop from the bottom */
-.portrait img[src="nour-damouny.jpg"] { object-position: center top; }
+.portrait img[src="images/nour-damouny.jpg"] { object-position: center top; }
 .portrait:hover img { transform: scale(1.025); }
 .profile-copy { float: right; width: 61%; font-size: 20px; }
 h2 { margin-bottom: 7px; font-size: 22px; }
