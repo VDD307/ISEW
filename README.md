@@ -40,9 +40,9 @@ Sign In will change to My Account once a customer is signed in. Links to pages t
 
 | Page | File | What it holds | Status |
 |---|---|---|---|
-| Home | `index.html` | Video, featured food, about, opening hours, contact | Complete |
-| Menu | `menu.php` | The full menu by category, with search | Planned |
-| Bag | `order.php` | Your order, total and checkout | Planned |
+| Home | `index.php` | Video, featured food, about, opening hours, contact | Complete |
+| Menu | `menu.php` | The full menu by category, with search | Local preview |
+| Bag | `order.php` | Bag layout and totals | Local preview |
 | My Account | `account.php`, `orders.php` | My Orders, My Reservations and My Details | Planned |
 | Reservations | `reservations.php` | Table map, booking and group estimate | Planned |
 | Contact & Events | `contact.php` | Questions, feedback and event requests | Planned |
@@ -59,13 +59,16 @@ Sign In will change to My Account once a customer is signed in. Links to pages t
 
 ```
 .
-├── index.html                      Home page
+├── index.php                      Home page
 ├── README.md
 ├── Munches/                        Restaurant site files
-│   ├── css/
-│   │   └── style.css               Styles and responsive layout
-│   ├── js/
-│   │   └── home.js                 Home page interaction
+│   ├── menu.php, order.php         Menu and Bag
+│   ├── catalog.php                 Items, prices and options
+│   ├── header.php, footer.php      Shared navigation and footer
+│   ├── menu-item.php               Home and Menu cards
+│   ├── item-dialog.php             Shared item options
+│   ├── css/                        Styles and responsive layout
+│   ├── js/                         Filters, options and totals
 │   ├── images/                     Logo, food and restaurant pictures
 │   │   └── toppings/               Ingredient and sauce pictures
 │   └── media/
@@ -97,7 +100,7 @@ One MySQL database with five tables. The menu and the seating plan will be kept 
 | HTML | Page structure and forms |
 | CSS | Visual design and responsive layout |
 | JavaScript | Interactive features and price calculation |
-| PHP and MySQL *(planned)* | Orders, accounts and reservations |
+| PHP and planned MySQL | Orders, accounts and reservations |
 
 ## Getting started
 
@@ -107,15 +110,15 @@ One MySQL database with five tables. The menu and the seating plan will be kept 
 git clone https://github.com/VDD307/ISEW.git
 ```
 
-Open `index.html` in a browser. No server or database is required at this stage.
+Use a PHP web server with only `index.php`, `Munches/` and `Students_Profiles/` in its document root. Open the server address in a browser. No database is required for the current layouts.
 
 ### Deploy
 
-Upload `index.html`, `Munches/` and `Students_Profiles/` to the `htdocs` directory of the web host.
+Upload `index.php`, `Munches/` and `Students_Profiles/` to the `htdocs` directory of the web host.
 
 ### Database
 
-No database is needed yet. The SQL file and setup steps will be added with the PHP pages.
+The current layouts run without a database. Bag storage, checkout and SQL setup are pending.
 
 ## Team
 

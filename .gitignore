@@ -1,7 +1,7 @@
 # Track only the home page, the README and the two website folders.
 /*
 !/.gitignore
-!/index.html
+!/index.php
 !/README.md
 !/Munches/
 !/Students_Profiles/

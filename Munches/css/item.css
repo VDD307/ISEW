@@ -1,0 +1,29 @@
+/* The photo, form and option rows share the Home dialog styles. */
+.meal-dialog .customize-photo p { margin-top: 12px; color: #655c54; font-size: 14px; }
+.meal-dialog .quantity-control span { display: inline-block; min-width: 26px; text-align: center; font-weight: bold; }
+.portion-title { display: block; margin-bottom: 6px; font-size: 14px; }
+.meal-dialog .portion-control span { display: inline-block; min-width: 156px; text-align: center; font-size: 13px; }
+.meal-dialog .portion-choice, .meal-options { display: none; }
+.meal-dialog .price-summary strong { float: right; color: #a53c19; font-size: 26px; }
+.item-summary, .bag-note { font-size: 13px; color: #655c54; }
+.bag-preview { float: right; padding: 8px 14px; margin-top: 5px; border: 0; border-radius: 6px; background: #e9ded2; color: #64574d; font-weight: bold; }
+.bag-note { padding: 12px 0 6px; }
+.meal-dialog .price-summary { overflow: hidden; }
+.meal-dialog .dialog-content { max-height: 54vh; }
+@media only screen and (max-width: 760px) {
+    .meal-dialog .customize-photo img { object-fit: contain; }
+    .meal-dialog .sauce-option { width: 100%; }
+}
+@media only screen and (max-width: 460px) {
+    .meal-dialog .customize-photo p { display: none; }
+    .meal-dialog .dialog-content { max-height: 48vh; }
+    .meal-dialog .bag-preview { float: none; width: 100%; }
+    .bag-note { padding: 4px 0; text-align: center; }
+}
+.meal-note { clear: both; padding-top: 6px; font-size: 14px; color: #655c54; }
+.meal-options { background: #fff4e7; padding: 10px; border-radius: 6px; }
+.meal-options .half { display: block; }
+.meal-dialog .item-summary { max-height: 62px; overflow-y: auto; }
+.meal-dialog .check-label { line-height: 1.4; padding-top: 10px; padding-bottom: 10px; }
+.meal-dialog .check-label input { margin-top: 4px; }
+.meal-dialog .check-label img { height: 24px; }
