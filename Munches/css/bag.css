@@ -3,8 +3,14 @@
 .bag h1 span, .more, .bag-summary .grand strong { color: #b94317; }
 .bag h2 { font-size: 28px; letter-spacing: -1px; }
 #empty-bag, .bag-summary, .bag-items { background: white; border: 1px solid #eaded0; border-radius: 10px; overflow: hidden; }
-#empty-bag { position: relative; }
-#empty-bag img { position: absolute; width: 52%; height: 100%; object-fit: cover; object-position: left; }
+#empty-bag { position: relative; transition: transform .22s ease-out, border-color .22s ease-out; }
+/* Move both halves together when either side of the card is hovered. */
+#empty-bag:hover { transform: translate(0,-8px) scale(1.016); border-color: #b94317; }
+@media (prefers-reduced-motion: reduce) {
+    #empty-bag { transition: none; }
+    #empty-bag:hover { transform: none; }
+}
+#empty-bag img { position: absolute; width: 52%; height: 100%; object-fit: cover; object-position: center 65%; }
 .empty-copy { width: 48%; float: right; padding: 8% 5%; }
 .empty-copy p { margin: 14px 0 24px; color: #665d56; }
 .bag-action { display: inline-block; padding: 13px 24px; border: 0; background: #b94317; border-radius: 6px; color: white; font-weight: bold; transition: .2s ease-in-out; }

@@ -43,8 +43,8 @@ Sign In will change to My Account once a customer is signed in. Links to pages t
 | Home | `index.php` | Video, featured food, about, opening hours, contact | Complete |
 | Menu | `menu.php` | The full menu by category, with search | Local preview |
 | Bag | `order.php` | Bag layout and totals | Local preview |
-| My Account | `account.php`, `orders.php` | My Orders, My Reservations and My Details | Planned |
-| Reservations | `reservations.php` | Table map, booking and group estimate | Planned |
+| My Account | `account.php` | Sign in, create account, order history, reservations and saved details | Local preview |
+| Reservations | `reservations.php` | Interactive seating plan and party size selection | Local preview |
 | Contact & Events | `contact.php` | Questions, feedback and event requests | Planned |
 
 ### Home page layout

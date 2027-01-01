@@ -1,8 +1,5 @@
         <dialog class="meal-dialog" id="<?php echo $dialogId; ?>" aria-labelledby="name-<?php echo $dialogId; ?>">
-            <div class="dialog-heading">
-                <button class="dialog-close" aria-label="Close" onclick="closeItem('<?php echo $dialogId; ?>')">&times;</button>
-                <h2 id="name-<?php echo $dialogId; ?>"><?php echo $name; ?></h2>
-            </div>
+            <?php include($assets . "dialog-heading.php"); ?>
             <div class="row dialog-content">
                 <div class="customize-photo">
                     <img src="<?php echo $assets; ?>images/<?php echo $photo; ?>" alt="">
