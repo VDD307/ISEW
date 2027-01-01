@@ -1,0 +1,51 @@
+.contact { max-width: 780px; padding: 44px 0 70px; }
+.contact h1 { font-size: 50px; letter-spacing: -2px; }
+.contact h1 span, #contact-status { color: #a53c19; }
+.contact-intro { margin: 12px 0 26px; color: #665d56; }
+.contact-card { background: white; border: 1px solid #eaded0; border-radius: 10px; padding: 24px; }
+.event-callout { margin-bottom: 22px; }
+.contact-card { transition: transform .22s ease-out, border-color .22s ease-out; }
+.contact-card:hover { transform: translate(0,-4px); border-color: #b94317; }
+@media (prefers-reduced-motion: reduce) {
+    .contact-card { transition: none; }
+    .contact-card:hover { transform: none; }
+}
+.contact h2 { font-size: 25px; letter-spacing: -1px; margin-bottom: 8px; }
+.contact-card p { margin-bottom: 8px; }
+.contact-note { color: #665d56; font-size: 14px; }
+.inquiry form { margin-top: 16px; }
+.contact label { display: block; }
+.optional { color: #665d56; font-weight: normal; font-size: 13px; margin-left: 4px; }
+.contact input, .contact select, .contact textarea { font: inherit; }
+.contact label input, .contact select, .contact textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 14px;
+    border: 1px solid #d6c9be;
+    border-radius: 5px;
+    background: white;
+    color: #1e1b18;
+    font-weight: normal;
+}
+.contact label input[type="color"] { height: 46px; padding: 4px; }
+.contact label input[type="range"] { accent-color: #b94317; padding: 0; }
+.contact-pair label { float: left; width: 48%; }
+.contact-pair label + label { float: right; }
+.inquiry-fields { display: none; background: #fff8ef; border: 1px solid #eaded0; border-radius: 6px; padding: 10px 14px; margin: 8px 0 15px; }
+.inquiry-fields legend { color: #a53c19; }
+.contact-actions { margin-top: 16px; }
+.contact-action { padding: 11px 16px; margin: 0 6px 8px 0; border: 1px solid #b94317; border-radius: 6px; background: #b94317; color: white; font-weight: bold; cursor: pointer; }
+.contact-action:hover, .contact-action:focus { background: #e97530; color: #1e1b18; }
+.contact-action:disabled { background: #eadfd3; color: #64574d; border-color: #eadfd3; cursor: default; }
+#contact-status { font-weight: bold; }
+.contact-dialog { max-width: 630px; }
+.contact-preview-body { padding: 18px; }
+@media only screen and (max-width: 750px) {
+    .contact { padding: 28px 0 46px; }
+    .contact h1 { font-size: 36px; }
+    .contact-card { padding: 16px; }
+}
+@media only screen and (max-width: 445px) {
+    .contact-pair label, .contact-pair label + label { float: none; width: 100%; }
+}

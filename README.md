@@ -45,7 +45,7 @@ Sign In will change to My Account once a customer is signed in. Links to pages t
 | Bag | `order.php` | Bag layout and totals | Local preview |
 | My Account | `account.php` | Sign in, create account, order history, reservations and saved details | Local preview |
 | Reservations | `reservations.php` | Interactive seating plan and party size selection | Local preview |
-| Contact & Events | `contact.php` | Questions, feedback and event requests | Planned |
+| Contact & Events | `contact.php` | Questions, feedback and event requests | Local preview |
 
 ### Home page layout
 
