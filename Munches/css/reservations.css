@@ -1,0 +1,92 @@
+.reservations {
+    background-color: #332217;
+    background-image: linear-gradient(rgba(26,16,8,.58), rgba(26,16,8,.28)), url("../images/dining-room.png");
+    background-size: cover;
+    background-position: center;
+    padding: 52px 0 64px;
+}
+.booking-top { float: left; width: 39%; color: white; padding-top: 30px; }
+.booking-top h1 { font-size: 52px; letter-spacing: -2px; }
+.booking-top > p { margin: 12px 0 24px; font-size: 18px; max-width: 380px; }
+.visit, .dining-room { background: #fffaf2; color: #1e1b18; border-radius: 12px; padding: 26px; }
+.reservations h2 { font-size: 27px; margin-bottom: 20px; letter-spacing: -1px; }
+.visit input, .reservations select { display: block; width: 100%; height: 44px; padding: 8px; font-size: 16px; border: 1px solid #d6c9be; border-radius: 6px; margin: 6px 0 14px; background: white; color: #1e1b18; }
+.party { float: left; width: 30%; }
+.slot { float: right; width: 66%; }
+.duration { clear: both; font-size: 14px; color: #665d56; }
+.dining-room { float: right; width: 55%; }
+.plan { border: 2px solid #bea58d; background: #f4e8d9; border-radius: 8px; font-size: 13px; font-weight: bold; color: #654637; text-align: center; }
+.counter { width: 55%; margin: auto; padding: 6px; background: #704c39; color: white; border-radius: 0 0 6px 6px; }
+.areas { padding: 12px 0 4px; }
+.areas span { float: left; width: 55%; }
+.areas span:first-child, .areas span:last-child { width: 22.5%; }
+.seating { border-left: 6px solid #a65b38; border-right: 6px solid #9fbcc0; }
+/* Leave a clear path from the entrance to the counter. */
+.place { float: left; width: 22.5%; height: 120px; padding-top: 12px; }
+.column-3 { margin-left: 10%; }
+.column-3, .column-4 { padding-top: 24px; }
+.table-button { position: relative; min-width: 44px; background: #fffaf2; color: #1e1b18; border: 1px solid #ae8768; border-radius: 8px; cursor: pointer; font-size: 13px; padding: 0; transition: .2s ease-in-out; }
+.table-button strong { display: block; font-size: 16px; }
+.table-status { display: block; font-size: 11px; font-weight: bold; }
+/* Center each tabletop in its space and keep the relative sizes on phones. */
+.seats-2 { width: 62%; max-width: 64px; height: 46px; margin-top: 12px; border-radius: 30px; }
+.seats-4 { width: 81%; height: 54px; margin-top: 8px; }
+.seats-6 { width: 89%; height: 62px; margin-top: 4px; }
+.seats-8 { width: 96%; height: 70px; }
+.chairs { position: absolute; left: 0; width: 100%; height: 7px; }
+.chairs span { position: absolute; top: 0; width: 20%; height: 100%; transform: translate(-50%,0); border-radius: 2px; background: #966b4c; }
+.back { top: -9px; }
+.front { bottom: -9px; }
+.crosswise.seats-2 .chairs span { width: 42%; }
+.crosswise.seats-4 .chairs span { width: 32%; }
+
+/* A bench has two visible cushions facing two chairs across the tabletop. */
+.lengthwise.seats-4, .wall.seats-4 { width: 75%; max-width: 72px; height: 66px; margin-top: 2px; }
+.lengthwise.seats-8 { max-width: 92px; height: 87px; }
+.lengthwise .chairs, .wall .chairs { top: 0; width: 5px; height: 100%; }
+.lengthwise .back, .wall .back { left: -7px; }
+.lengthwise .front, .wall .front { left: auto; right: -7px; bottom: auto; }
+.lengthwise .chairs span, .wall .chairs span { left: 0; width: 100%; height: 18%; transform: translate(0,-50%); }
+.lengthwise.seats-2 .chairs span { height: 42%; }
+.lengthwise.seats-4 .chairs span, .wall .chairs span { height: 34%; }
+.wall .back { width: 8px; border-radius: 3px; background: #a65b38; }
+.wall .back span { left: 1px; width: 75%; height: 42%; background: #e2ae85; }
+.column-4 .wall .back { left: auto; right: -10px; }
+.column-4 .wall .front { left: -7px; right: auto; }
+.table-button:hover, .table-button:focus { border-color: #b94317; transform: scale(1.05); }
+.table-button:disabled { cursor: default; transform: none; border-color: #51463f; }
+.entrance { width: 30%; margin: 5px auto 0; padding: 3px 0; border-bottom: 4px solid #b94317; }
+.booking-bottom { margin-top: 15px; }
+.table-list { float: left; width: 56%; }
+.reserve { float: right; width: 40%; padding: 13px 4px; margin-top: 27px; border: 0; border-radius: 6px; background: #eadfd3; font-weight: bold; color: #64574d; }
+#selection { font-weight: bold; font-size: 15px; }
+.preview-note { margin-top: 5px; color: #665d56; font-size: 13px; }
+@media only screen and (max-width: 1050px) {
+    .booking-top { width: 40%; }
+    .booking-top h1 { font-size: 40px; }
+    .visit, .dining-room { padding: 18px; }
+}
+@media only screen and (max-width: 850px) {
+    .reservations { padding: 32px 0; }
+    .booking-top, .dining-room { float: none; width: 100%; max-width: 620px; margin: auto; }
+    .booking-top { padding: 0; margin-bottom: 16px; }
+    .booking-top > p { font-size: 16px; margin-bottom: 20px; }
+}
+@media only screen and (max-width: 480px) {
+    .booking-top h1 { font-size: 35px; }
+    .reservations h2 { font-size: 23px; margin-bottom: 14px; }
+    .visit, .dining-room { padding: 13px; }
+    .table-button { font-size: 11px; }
+    .lengthwise .back, .wall .back, .column-4 .wall .front { left: -5px; }
+    .lengthwise .front, .wall .front { right: -5px; }
+    .column-4 .wall .back { left: auto; right: -6px; }
+    .column-4 .wall .front { right: auto; }
+    .lengthwise .chairs, .wall .chairs { width: 3px; }
+    .wall .back { width: 5px; }
+    .table-status { font-size: 10px; }
+    .seating { border-width: 3px; }
+    .plan { font-size: 12px; }
+    .counter { width: 76%; }
+    .table-list, .reserve { float: none; width: 100%; }
+    .reserve { margin: 0 0 12px; }
+}

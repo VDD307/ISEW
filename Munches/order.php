@@ -26,7 +26,7 @@ $deliveryFee = 12;
     <main class="container bag">
         <h1>Your <span>Bag</span></h1>
         <section id="empty-bag" class="row"<?php if ($lines != array()) { echo ' hidden'; } ?>>
-            <img src="images/about-table-cola.jpg" alt="A burger, fries and grilled wraps at Munches">
+            <img src="images/bag-takeaway.jpg" alt="A takeaway bag beside a wrapped burger and fries">
             <div class="empty-copy">
                 <h2>Your bag is empty</h2>
                 <p>Explore the menu and pick your favorites for pickup or delivery.</p>

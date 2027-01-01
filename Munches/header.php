@@ -8,10 +8,16 @@
                 <ul>
                     <li><a href="<?php echo $root; ?>index.php"<?php if ($page == "Home") { echo ' class="current" aria-current="page"'; } ?>>Home</a></li>
                     <li><a href="<?php echo $assets; ?>menu.php"<?php if ($page == "Menu") { echo ' class="current" aria-current="page"'; } ?>>Menu</a></li>
-                    <li><a href="#" onclick="return false;" aria-disabled="true" tabindex="-1">Reservations</a></li>
+                    <li><a href="<?php echo $assets; ?>reservations.php"<?php if ($page == "Reservations") { echo ' class="current" aria-current="page"'; } ?>>Reservations</a></li>
                     <li><a href="#" onclick="return false;" aria-disabled="true" tabindex="-1">Contact</a></li>
                     <li class="nav-own"><a href="<?php echo $assets; ?>order.php"<?php if ($page == "Bag") { echo ' class="current" aria-current="page"'; } ?>>Bag</a></li>
-                    <li><a href="#" onclick="return false;" aria-disabled="true" tabindex="-1">Sign In</a></li>
+                    <li><a href="<?php echo $assets; ?>account.php"<?php if ($page == "Account") { echo ' class="current" aria-current="page"'; } ?>><?php
+                        if ($page == "Account" && $accountPreview) {
+                            echo "My Account";
+                        } else {
+                            echo "Sign In";
+                        }
+                    ?></a></li>
                 </ul>
             </nav>
         </div>
